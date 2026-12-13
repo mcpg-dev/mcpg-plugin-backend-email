@@ -124,7 +124,9 @@ fn tls_connector() -> Result<tokio_rustls::TlsConnector, String> {
     let mut roots = RootCertStore::empty();
     roots.extend(webpki_roots::TLS_SERVER_ROOTS.iter().cloned());
     // Pin the ring provider explicitly so this works regardless of whether a
-    // process-default crypto provider has been installed.
+    // process-default crypto provider has been installed. It is deprecated only
+    // for its lack of post-quantum key exchange.
+    #[allow(deprecated)]
     let config = ClientConfig::builder_with_provider(Arc::new(
         tokio_rustls::rustls::crypto::ring::default_provider(),
     ))
