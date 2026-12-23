@@ -123,12 +123,10 @@ fn tls_connector() -> Result<tokio_rustls::TlsConnector, String> {
     use tokio_rustls::rustls::{ClientConfig, RootCertStore};
     let mut roots = RootCertStore::empty();
     roots.extend(webpki_roots::TLS_SERVER_ROOTS.iter().cloned());
-    // Pin the ring provider explicitly so this works regardless of whether a
-    // process-default crypto provider has been installed. It is deprecated only
-    // for its lack of post-quantum key exchange.
-    #[allow(deprecated)]
+    // Name the provider: a build that links both rustls providers has no
+    // process default. aws-lc-rs offers the hybrid post-quantum key exchange.
     let config = ClientConfig::builder_with_provider(Arc::new(
-        tokio_rustls::rustls::crypto::ring::default_provider(),
+        tokio_rustls::rustls::crypto::aws_lc_rs::default_provider(),
     ))
     .with_safe_default_protocol_versions()
     .map_err(|e| format!("rustls config: {e}"))?

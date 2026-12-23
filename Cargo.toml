@@ -1,6 +1,6 @@
 [package]
 name = "mcpg-plugin-backend-email"
-version = "0.1.12"
+version = "0.1.13"
 license = "Apache-2.0"
 edition = "2024"
 description = """
@@ -23,14 +23,14 @@ static-firstparty = []
 integration-tests = []
 
 [dependencies]
-mcpg-plugin-protocol = { git = "https://github.com/mcpg-dev/mcpg-plugin-protocol", tag = "v0.1.0-rc.24", version = "=0.1.0-rc.24" }
-mcpg-plugin-sdk      = { git = "https://github.com/mcpg-dev/mcpg-plugin-sdk", tag = "v0.1.0-rc.31", version = "=0.1.0-rc.31", features = ["static-firstparty"] }
-mcpg-plugin-host     = { git = "https://github.com/mcpg-dev/mcpg-plugin-host", tag = "v0.1.0-rc.31", version = "=0.1.0-rc.31" }
+mcpg-plugin-protocol = { git = "https://github.com/mcpg-dev/mcpg-plugin-protocol", tag = "v0.1.0-rc.26", version = "=0.1.0-rc.26" }
+mcpg-plugin-sdk      = { git = "https://github.com/mcpg-dev/mcpg-plugin-sdk", tag = "v0.1.0-rc.33", version = "=0.1.0-rc.33", features = ["static-firstparty"] }
+mcpg-plugin-host     = { git = "https://github.com/mcpg-dev/mcpg-plugin-host", tag = "v0.1.0-rc.33", version = "=0.1.0-rc.33" }
 async-trait    = "0.1"
 base64         = "0.23"
 chrono         = { version = "0.4", features = ["clock"] }
 # SMTP. rustls over tokio (NOT native-tls — deny.toml bans openssl/native-tls).
-lettre         = { version = "0.11", default-features = false, features = ["builder", "smtp-transport", "pool", "tokio1-rustls-tls", "ring"] }
+lettre         = { version = "0.11", default-features = false, features = ["builder", "smtp-transport", "pool", "tokio1-rustls-tls", "aws-lc-rs"] }
 # IMAP (tokio runtime). TLS is wrapped by us via tokio-rustls.
 async-imap     = { version = "0.11", default-features = false, features = ["runtime-tokio"] }
 futures-util   = "0.3"
